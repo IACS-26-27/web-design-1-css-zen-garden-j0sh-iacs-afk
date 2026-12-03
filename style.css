@@ -13,3 +13,31 @@ h1, h2, h3, h4 { line-height: 1.2; }
 a { color: #174c82; }
 a:focus-visible { outline: 3px solid #b54708; outline-offset: 3px; }
 /* Design the layout and all three sidebar menus yourself. */
+
+body {
+  background-image: url(".background.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.container::before {
+  content: "";
+  display: block;
+  width: 200px;
+  height: 200px;
+  background-image: url(".background.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.container::after {
+  content: "";
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  background-image: url(".background.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
