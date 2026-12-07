@@ -4,6 +4,10 @@
  * Portfolio: [your published portfolio URL, when ready]
  * License: [choose a license]
  * Acknowledgments/Sources: [images, fonts, borrowed code, AI tool/date/help]
+ * - AI: Copilot SDK in VS Code, 2026-12-07. I asked for a pixel-style
+ *   Ultra Ball-inspired decoration in the top-right of the page wrapper.
+ *   Help received: CSS pseudo-element pixel-art and positioning example.
+ *   My changes/checks: not checked yet.
  **********************************/
 /* Starter CSS: replace these choices with your own design. */
 * { box-sizing: border-box; }
@@ -14,30 +18,196 @@ a { color: #174c82; }
 a:focus-visible { outline: 3px solid #b54708; outline-offset: 3px; }
 /* Design the layout and all three sidebar menus yourself. */
 
+/*The Menu position*/
+aside.sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  max-width: 220px;
+}
+
+.page-wrapper {
+  margin-right: 240px;
+}
+
+/*the background*/
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-image: url(".background.png");
+  margin: 0;
+  background: #07111d;
+  color: #e4eaf2;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+
+  animation: nightPulse 8s ease-in-out infinite alternate;
+}
+
+/* Main garden */
+.page-wrapper {
+  max-width: 60rem;
+  margin: auto;
+  margin-right: 240px;
+  padding: 1rem;
+
+  background: rgba(8, 19, 34, 0.92);
+  border: 1px solid #263b59;
+
+  animation: gardenGlow 5s ease-in-out infinite alternate;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  color: #9dbdff;
+  text-shadow: 0 0 10px rgba(65, 110, 255, 0.4);
+}
+
+/* Links */
+a {
+  color: #78caff;
+}
+
+a:focus-visible {
+  outline: 3px solid #ff334f;
+  outline-offset: 3px;
+}
+
+/* Sidebar */
+aside.sidebar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  max-width: 220px;
+
+  background: #101d32;
+  border-left: 2px solid #34527c;
+  padding: 12px;
+}
+
+/* Background atmosphere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 50% 35%,
+      rgba(40, 70, 150, 0.35),
+      transparent 55%);
+
+  animation: mistMove 7s ease-in-out infinite alternate;
+}
+
+/* Darkrai red atmosphere */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+
+  background:
+    radial-gradient(circle at 50% 35%,
+      rgba(190, 0, 35, 0.12),
+      transparent 30%);
+
+  animation: redPulse 3s ease-in-out infinite alternate;
+}
+
+/* Night brightness */
+@keyframes nightPulse {
+  from {
+    background-color: #07111d;
+  }
+
+  to {
+    background-color: #101b32;
+  }
+}
+
+/* Garden glow */
+@keyframes gardenGlow {
+  from {
+    box-shadow: 0 0 10px rgba(35, 70, 150, 0.2);
+  }
+
+  to {
+    box-shadow: 0 0 25px rgba(50, 100, 220, 0.4);
+  }
+}
+
+/* Moving mist */
+@keyframes mistMove {
+  from {
+    transform: translateX(-12px);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: translateX(12px);
+    opacity: 0.9;
+  }
+}
+
+/* Red glow */
+@keyframes redPulse {
+  from {
+    opacity: 0.2;
+  }
+
+  to {
+    opacity: 0.8;
+  }
+}
+
+/* Pixel art stays crisp */
+img {
+  image-rendering: pixelated;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
+
+/*main background*/
+
+body {
+  margin: 0;
+  background-image: url("Screenshot.png");
   background-size: cover;
-  background-repeat: no-repeat;
   background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  color: #e4eaf2;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
 }
 
-.container::before {
-  content: "";
-  display: block;
-  width: 200px;
-  height: 200px;
-  background-image: url(".background.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+body {
+  image-rendering: pixelated;
 }
 
-.container::after {
-  content: "";
-  display: inline-block;
-  width: 100px;
-  height: 100px;
-  background-image: url(".background.png");
-  background-size: contain;
-  background-repeat: no-repeat;
+.page-wrapper {
+  background: rgba(5, 12, 28, 0.50);
 }
+
