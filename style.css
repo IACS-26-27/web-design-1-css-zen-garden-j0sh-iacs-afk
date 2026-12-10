@@ -1,11 +1,10 @@
 /**********************************
  * Design by: [j0sh-iacs-afk]
- * Design name: [your design name]
+ * Design name: [Newmoon Island]
  * Portfolio: [your published portfolio URL, when ready]
- * License: [choose a license]
+ * License: All Rights Reserved
  * Acknowledgments/Sources: [images, fonts, borrowed code, AI tool/date/help]
- * - AI: Copilot SDK in VS Code, 2026-12-07. I asked for a pixel-style
- *   Ultra Ball-inspired decoration in the top-right of the page wrapper.
+ * - AI: Copilot SDK in VS Code, 2026-12-07. 
  *   Help received: CSS pseudo-element pixel-art and positioning example.
  *   My changes/checks: not checked yet.
  **********************************/
@@ -16,9 +15,8 @@ body { margin: 0; background: #edf0f2; color: #20242a; font-family: system-ui, s
 h1, h2, h3, h4 { line-height: 1.2; }
 a { color: #174c82; }
 a:focus-visible { outline: 3px solid #b54708; outline-offset: 3px; }
-/* Design the layout and all three sidebar menus yourself. */
 
-/*The Menu position*/
+
 aside.sidebar {
   position: fixed;
   right: 0;
@@ -32,7 +30,7 @@ aside.sidebar {
   margin-right: 240px;
 }
 
-/*the background*/
+
 
 * {
   box-sizing: border-box;
@@ -48,7 +46,6 @@ body {
   animation: nightPulse 8s ease-in-out infinite alternate;
 }
 
-/* Main garden */
 .page-wrapper {
   max-width: 60rem;
   margin: auto;
@@ -61,7 +58,7 @@ body {
   animation: gardenGlow 5s ease-in-out infinite alternate;
 }
 
-/* Headings */
+
 h1,
 h2,
 h3,
@@ -71,7 +68,7 @@ h4 {
   text-shadow: 0 0 10px rgba(65, 110, 255, 0.4);
 }
 
-/* Links */
+
 a {
   color: #78caff;
 }
@@ -81,7 +78,7 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* Sidebar */
+
 aside.sidebar {
   position: fixed;
   right: 0;
@@ -209,47 +206,13 @@ body {
   background: rgba(5, 12, 28, 0.50);
 }
 
-body::after {
-    content: "";
-    position: fixed;
-
-    
-    top: 25px;
-    left: 40px;
-
-    width: 90px;
-    height: 90px;
-
-    background-image: url("moon-ball.png");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-
-    image-rendering: pixelated;
-    z-index: 10;
-
-    pointer-events: none;
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("assets/my-font.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
 }
 
-.menu-button {
-  position: fixed;
-  top: 25px;
-  left: 25px;
-  width: 85px;
-  cursor: pointer;
-  z-index: 1001;
-  transition: 0.3s ease;
-}
-
-
-.menu-button:hover {
-  filter:
-    drop-shadow(0 0 8px #36dfff) drop-shadow(0 0 18px #a855f7);
-  transform: scale(1.08);
-}
-
-
-.menu-button.active {
-  filter:
-    drop-shadow(0 0 12px #36dfff) drop-shadow(0 0 25px #a855f7);
+body {
+  font-family: "MyCustomFont", system-ui, sans-serif;
 }
